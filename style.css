@@ -1,0 +1,345 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #1f2933, #020617);
+  color: #e5e7eb;
+}
+
+.app {
+  background: #020617;
+  border-radius: 18px;
+  padding: 24px 26px 20px;
+  max-width: 920px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.app-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  color: #9ca3af;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+/* Traffic light block */
+.traffic-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.traffic-body {
+  background: linear-gradient(180deg, #111827, #020617);
+  padding: 22px 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: inset 0 0 18px rgba(15, 23, 42, 0.9);
+  width: 170px;
+}
+
+.traffic-pole {
+  width: 42px;
+  height: 160px;
+  background: linear-gradient(180deg, #020617, #111827);
+  margin: 16px auto 0;
+  border-radius: 999px;
+  border: 1px solid rgba(30, 64, 175, 0.6);
+  box-shadow: 0 0 40px rgba(37, 99, 235, 0.4);
+}
+
+.light {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 8px auto;
+  background: radial-gradient(circle at 30% 25%, #fff, #555);
+  opacity: 0.12;
+  transition: opacity 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  position: relative;
+  overflow: hidden;
+}
+
+.light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.65),
+      transparent 55%);
+}
+
+.light.red {
+  background: radial-gradient(circle at 30% 20%, #fee2e2, #991b1b);
+}
+
+.light.yellow {
+  background: radial-gradient(circle at 30% 20%, #fef9c3, #92400e);
+}
+
+.light.green {
+  background: radial-gradient(circle at 30% 20%, #bbf7d0, #166534);
+}
+
+.light.active {
+  opacity: 1;
+  box-shadow: 0 0 24px rgba(248, 250, 252, 0.45);
+  transform: translateY(-1px);
+}
+
+.light.blink-off {
+  opacity: 0.15 !important;
+  box-shadow: none !important;
+}
+
+/* Controls side */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel {
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: radial-gradient(circle at top left, #0f172a, #020617);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.panel-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+
+.panel-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+label {
+  font-size: 0.86rem;
+  color: #e5e7eb;
+}
+
+select,
+input[type="number"] {
+  background: #020617;
+  border-radius: 999px;
+  border: 1px solid rgba(55, 65, 81, 0.8);
+  color: #e5e7eb;
+  font-size: 0.86rem;
+  padding: 6px 10px;
+  outline: none;
+  min-width: 120px;
+}
+
+select:focus,
+input[type="number"]:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5);
+}
+
+.timing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.timing-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+
+.timing-item span {
+  color: #9ca3af;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+button {
+  border-radius: 999px;
+  border: none;
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+  background: #111827;
+  color: #e5e7eb;
+  border: 1px solid rgba(75, 85, 99, 0.85);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #22c55e);
+  border: none;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #be123c, #ea580c);
+  border: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-style: dashed;
+}
+
+.btn-small {
+  padding-block: 5px;
+  padding-inline: 11px;
+  font-size: 0.8rem;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-size: 0.86rem;
+}
+
+.status-label {
+  color: #9ca3af;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.status-value {
+  font-weight: 500;
+  font-size: 0.96rem;
+}
+
+.status-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(75, 85, 99, 0.9);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.status-pill.running {
+  border-color: rgba(34, 197, 94, 0.7);
+  color: #bbf7d0;
+}
+
+.status-pill.stopped {
+  border-color: rgba(239, 68, 68, 0.7);
+  color: #fecaca;
+}
+
+.legend-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-dot.red {
+  background: #f87171;
+}
+
+.legend-dot.yellow {
+  background: #facc15;
+}
+
+.legend-dot.green {
+  background: #4ade80;
+}
+
+.footer {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: #9ca3af;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .traffic-body {
+    margin-bottom: 8px;
+  }
+
+  .app {
+    margin: 14px;
+  }
+}

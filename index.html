@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Traffic Light Control System UI</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <main class="app">
+            <header class="app-header">
+                <h1 class="app-title">Traffic Light Control System</h1>
+                <span class="badge">UI • HTML • CSS • JavaScript</span>
+            </header>
+
+            <div class="layout">
+                <!-- VISUAL TRAFFIC LIGHT -->
+                <div class="traffic-wrapper">
+                    <div>
+                        <div class="traffic-body">
+                            <div class="light red" id="light-red"></div>
+                            <div class="light yellow" id="light-yellow"></div>
+                            <div class="light green" id="light-green"></div>
+                        </div>
+                        <div class="traffic-pole"></div>
+                    </div>
+                </div>
+
+                <!-- CONTROL PANELS -->
+                <div class="controls">
+                    <!-- MODE PANEL -->
+                    <div class="panel">
+                        <div class="panel-title">Operating Mode</div>
+                        <div class="panel-row">
+                            <label for="modeSelect">Mode</label>
+                            <select id="modeSelect">
+                                <option value="automatic">Automatic
+                                    (Normal)</option>
+                                <option value="manual">Manual
+                                    step-by-step</option>
+                                <option value="night">Night – Yellow
+                                    blinking</option>
+                            </select>
+                        </div>
+                        <div class="legend-dots">
+                            <span class="legend-item">
+                                <span class="legend-dot red"></span> Stop
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-dot yellow"></span> Prepare
+                                / Warning
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-dot green"></span> Go
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- TIMING PANEL -->
+                    <div class="panel">
+                        <div class="panel-title">Phase Timing (seconds)</div>
+                        <div class="timing-grid">
+                            <div class="timing-item">
+                                <span>Green</span>
+                                <input type="number" id="greenTime" min="2"
+                                    value="6" />
+                            </div>
+                            <div class="timing-item">
+                                <span>Yellow</span>
+                                <input type="number" id="yellowTime" min="2"
+                                    value="3" />
+                            </div>
+                            <div class="timing-item">
+                                <span>Red</span>
+                                <input type="number" id="redTime" min="2"
+                                    value="6" />
+                            </div>
+                        </div>
+                        <div class="btn-row">
+                            <button class="btn-small"
+                                id="preset-normal">Normal</button>
+                            <button class="btn-small" id="preset-rush">Rush
+                                hour</button>
+                            <button class="btn-small" id="preset-school">School
+                                zone</button>
+                        </div>
+                    </div>
+
+                    <!-- BUTTONS PANEL -->
+                    <div class="panel">
+                        <div class="panel-title">Controls</div>
+                        <div class="btn-row">
+                            <button id="btnStart"
+                                class="btn-primary">Start</button>
+                            <button id="btnStop"
+                                class="btn-danger">Stop</button>
+                            <button id="btnNext" class="btn-ghost">Next phase
+                                (manual)</button>
+                            <button id="btnReset" class="btn-small">Reset to
+                                defaults</button>
+                        </div>
+
+                        <div class="status">
+                            <div>
+                                <div class="status-label">Current phase</div>
+                                <div class="status-value"
+                                    id="statusPhase">Red</div>
+                            </div>
+                            <div>
+                                <div class="status-label">Countdown</div>
+                                <div class="status-value"
+                                    id="statusCountdown">–</div>
+                            </div>
+                            <div>
+                                <div class="status-label">System</div>
+                                <div class="status-pill stopped"
+                                    id="statusSystem">Stopped</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <span>Simulated controller for a single traffic junction.</span>
+                <span>Laurynas Gedvilas Ekfu24-01</span>
+            </footer>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>
